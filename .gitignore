@@ -7,6 +7,12 @@ __pycache__/
 # 工具输出（验收协议 JSON）
 out/
 
+# 多蛋白管线：可再生成的大产物（约定见 proteins/README.md）
+proteins/*/shards/
+proteins/*/deliver/
+proteins/*/qubo.npz
+proteins/*/windows/*/table.json
+
 # 杂项
 *.log
 .DS_Store

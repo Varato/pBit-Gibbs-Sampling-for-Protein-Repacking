@@ -1,0 +1,2 @@
+# shell 脚本一律 LF（在 macOS/Linux 执行；禁止 Windows autocrlf 转成 CRLF）
+*.sh text eol=lf

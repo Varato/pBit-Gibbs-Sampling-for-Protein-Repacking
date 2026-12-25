@@ -96,3 +96,21 @@ GUI、selftest 都依赖这个语义。
 - Tk 销毁后 `winfo_exists()` 抛 TclError 而非返回 0（Py3.14），测试里要
   try/except（见 `tests/test_gui_smoke.py`）
 - ttk 控件 `['state']` 返回 index 对象不是字符串，别做 `== 'normal'` 比较
+
+## 多蛋白管线（2026-12 起，T4L 计划）
+
+总纲：`T4L计算代码_项目计划书_codingagent_20261203.md` +
+`T4L实施方案_工程细化_20261203.md`。布局：**一套代码 + 每蛋白一目录**。
+
+- `pipeline/`：蛋白无关计算管线（CLI `--protein {key}`，不硬编码 PDB）。
+  PyRosetta 部分在 **macOS 本机** conda/pip 环境跑（D9：Windows 无原生
+  wheel，原 WSL 路线弃用；搭建见 `pipeline/env/setup_mac.sh`）；`common.py` 与
+  `structure_prep.py --preflight` 无第三方依赖，本仓 .venv(3.14) 可跑：
+  `.venv/Scripts/python -m pytest pipeline/tests -q`
+- `proteins/{1l2y,t4l}/`：每蛋白一目录，同构布局（约定见
+  `proteins/README.md`；各目录 README 是状态看板）。大产物已 gitignore。
+- `data/` 冻结为 1L2Y **v1 截断池**口径（GUI + 已对接硬件），管线不读
+  不写。**两套 1L2Y 口径别混**：v1 截断池 GMEC −8.407（data/）vs 全池
+  退火 −13.453（proteins/1l2y/ 回归基准）。
+- 既有 selftest + `pytest tests` 全绿要求不变；pipeline 的测试在
+  `pipeline/tests/`，不影响 `pytest tests` 的收集。
